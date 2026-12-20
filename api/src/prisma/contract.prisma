@@ -1,0 +1,33 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+enum Role {
+  @@type("pg/text@1")
+  Student    = "student"
+  Teacher   = "teacher"
+  Admin = "admin"
+}
+
+enum UserStatus {
+  @@type("pg/text@1")
+  Active = "active"
+  Banned = "banned"
+  Remove = "remove"
+}
+
+model User {
+  id        Int                @id @default(autoincrement())
+  email     String             @unique
+  name      String
+  password  String
+  role      Role               @default(Student)
+  status  Boolean            @default(true)
+  // posts     Post[]
+  createdAt DateTime           @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+
