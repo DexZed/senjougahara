@@ -19,10 +19,14 @@
     "strict": true,
     "strictPropertyInitialization": false,
     "types": [
-      "vitest/globals",
+      // "vitest/globals",
       "node"
     ],
     "resolveJsonModule": true
   },
-    "exclude": ["node_modules", "dist", "prisma.config.ts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "prisma.config.ts"
+  ]
 }
