@@ -6,7 +6,13 @@ import contractJson from './contract.json' with { type: 'json' };
 
 export const contract = contractFromJson<Contract>(contractJson);
 
+const dburl = process.env.DATABASE_URL || ""
+
+if (!dburl) {
+  console.error('DATABASE_URL environment variable is not set');
+}
+
 export const db: PostgresClient<Contract> = postgres({
   contract,
-  url: process.env['DATABASE_URL']!,
+  url: dburl,
 });
