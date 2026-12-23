@@ -6,7 +6,7 @@ export class AppController {
   constructor(private readonly appService: AppService) { }
 
   @Get('/test')
-  async getHello() {
-    return await this.appService.getHello();
+  async getTestResponse() {
+    return await this.appService.getTest();
   }
 }
